@@ -1,4 +1,4 @@
-[`${REPO_HOME}/src/docker`](./src/docker)
+`${REPO_HOME}/src/docker`
 contains material related to a
 [Docker](https://www.docker.com/)-based,
 XCrypto
@@ -11,11 +11,11 @@ with XCrypto in simulation *without* installing the toolchain,
 but clearly may not be suitable for use-cases beyond that.
 
 - An example of this approach is supplied in
-  [`${REPO_HOME}/src/helloworld`](./src/helloworld),
+  `${REPO_HOME}/src/helloworld`
   which relates to a simple
   ["hello world"](https://en.wikipedia.org/wiki/"Hello,_World!"_program)
   program; the associated build system is in
-  [`${REPO_HOME}/src/helloworld/Makefile`](./src/helloworld/Makefile).
+  `${REPO_HOME}/src/helloworld/Makefile`.
 
 - The idea is that for any target `X` in the `Makefile`, one
   can also use `X-docker`.  For example, executing
