@@ -1,14 +1,14 @@
-`${REPO_HOME}/src/docker`
-contains material related to a
-[Docker](https://www.docker.com/)-based,
-XCrypto
-[container](https://cloud.docker.com/u/scarv/repository/docker/scarv/xcrypto).
-It supports containerised use of `make`, within an environment
-where the XCrypto toolchain
-(e.g., XCrypto-enabled `riscv32-unknown-elf-gcc` and `spike`)
-are pre-installed; doing so offers a way to quickly experiment
-with XCrypto in simulation *without* installing the toolchain,
-but clearly may not be suitable for use-cases beyond that.
+- `${REPO_HOME}/src/docker`
+  contains material related to a
+  [Docker](https://www.docker.com/)-based,
+  XCrypto
+  [container](https://cloud.docker.com/u/scarv/repository/docker/scarv/xcrypto).
+  It supports containerised use of `make`, by providing an environment
+  in which the tool-chain
+  (e.g., XCrypto-enabled `riscv32-unknown-elf-gcc` and `spike`)
+  has been pre-built and installed;
+  doing so allows experimentation with XCrypto, without the barrier to
+  entry associated with building or installing the tool-chain yourself.
 
 - An example of this approach is supplied in
   `${REPO_HOME}/src/helloworld`
@@ -17,8 +17,8 @@ but clearly may not be suitable for use-cases beyond that.
   program; the associated build system is in
   `${REPO_HOME}/src/helloworld/Makefile`.
 
-- The idea is that for any target `X` in the `Makefile`, one
-  can also use `X-docker`.  For example, executing
+- The idea is that for any target `X` in the `Makefile`, one could also 
+  use `X-docker`.  For example, executing
 
   ```sh
   make all-docker
@@ -43,4 +43,4 @@ but clearly may not be suitable for use-cases beyond that.
   make all
   ```
 
-  except using the containerised toolchain.
+  except using the containerised tool-chain.
