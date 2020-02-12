@@ -1,1 +1,2 @@
-Welcome to the xcrypto wiki!
+# [`scarv/xcrypto`](https://github.com/scarv/xcrypto) wiki
+
