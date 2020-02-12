@@ -13,7 +13,7 @@ There are two approaches:
   which requires you to build and install the tool-chain yourself,
   or
 - use a containerised tool-chain,
-  which removes that requirement, allowing quicker experimentation 
+  removing that requirement and allowing quick(er) experimentation 
   with XCrypto without the associated barrier to entry.
 
 ## Using a native        tool-chain
