@@ -1,124 +1,195 @@
-# XCrypto Tools
+The XCrypto tool-chain is captured as patch set against the official 
+RISC-V repositories, namely for
 
-*Instructions and notes on building an experimental XCrypto enabled
-toolchain and ISA simulator.*
+- [`binutils`](https://github.com/riscv/riscv-binutils-gdb)
+- [`gcc`](https://github.com/riscv/riscv-gcc)
+- [`newlib`](https://github.com/riscv/riscv-newlib)
+- [`pk`](https://github.com/riscv/riscv-pk)
+- [`spike`](https://github.com/riscv/riscv-isa-sim)
 
----
+There are two approaches:
 
-## Getting Started
+- use a native        tool-chain,
+  which requires you to build and install the tool-chain yourself,
+  or
+- use a containerised tool-chain,
+  which removes that requirement, allowing quicker experimentation 
+  with XCrypto without the associated barrier to entry.
 
-After first checking out the `xcrypto` repository:
+## Using a native        tool-chain
 
-- From the root of the project, run:
-  ```sh
-  source bin/conf.sh
-  ```
-  to setup the project workspace.
+- Building and installing the tool-chain is a 2-step process: 
 
-- Checkout the relevant repositories:
-    ```sh
-    ${REPO_HOME}/tools/clone.sh
-    ```
-    This will clone GCC, Binutils, Newlib, the RISC-V Proxy kernel (PK)
-    and the RISC-V ISA Simulator (Spike).
+  - clone:
+    for each component,
 
-    It will then checkout known good commits on a new branch
-    called `scarv/xcrypto/v$REPO_VERSION`, where `$REPO_VERSION` is set
-    by the `xcrypto` environment setup script in `bin/conf.sh`.
+    1. clone the official RISC-V component repository,
+    2. checkout a known-good commit, on a branch named
+       `scarv/xcrypto/v${REPO_VERSION}`,
+       relative to which the associated patch can then be applied.
 
-- For each component in the tool-chain, execute the associated
-  patch application, 
-  configuration, 
+  - build:
+    for each component,
+
+    1. patch the cloned component repository,
+    2. configure the component,
+    3. build and install the component.
+
+- Various types of script help to automate said process, and development 
+  of the XCrypto tool-chain more generally.  
+  For each component denoted by `${COMPONENT}`,
+
+  - `${REPO_HOME}/src/toolchain/${COMPONENT}-apply.sh` 
+    applies the patch to the component repository,
+
+  - `${REPO_HOME}/src/toolchain/${COMPONENT}-revert.sh` 
+    reverts the patch, i.e., resets the component repository to an
+    initial, known-good state,
+
+  - `${REPO_HOME}/src/toolchain/${COMPONENT}-update.sh`
+    updates the patch with *staged* modifications to the component
+    repository,
+
+  - `${REPO_HOME}/src/toolchain/${COMPONENT}-conf.sh` 
+    configure the component,
+
+  - `${REPO_HOME}/src/toolchain/${COMPONENT}-build.sh` 
+    builds then installs the component into `${RISCV}`, which defaults 
+    to `${REPO_HOME}/build/toolchain/install`.
+
+  In addition, the script
+  `${REPO_HOME}/src/toolchain/share.sh`
+  captures various global configuration; for example, the tool-chain
+  will be build for an architecture captured by
+  `TARGET_ARCH`, 
+  `ARCH_STRING`,
   and 
-  compilation (plus installation)
-  script in turn:
+  `ABI_STRING`.
 
-  - `binutils`:
+- Based on the above, there are two options:
 
-    ```sh
-    ${REPO_HOME}/tools/binutils-apply.sh
-    ${REPO_HOME}/tools/binutils-conf.sh
-    ${REPO_HOME}/tools/binutils-build.sh
-    ```
+  1. higher-level, more automated:
 
-  - `gcc`:
+     - clone:
 
-    ```sh
-    ${REPO_HOME}/tools/gcc-apply.sh
-    ${REPO_HOME}/tools/gcc-conf.sh
-    ${REPO_HOME}/tools/gcc-build.sh
-    ```
+       ```sh
+       make -f ${REPO_HOME}/src/toolchain/Makefile clone
+       ```
 
-  - `newlib`:
+     - build:
 
-    ```sh
-    ${REPO_HOME}/tools/newlib-apply.sh
-    ${REPO_HOME}/tools/newlib-conf.sh
-    ${REPO_HOME}/tools/newlib-build.sh
-    ```
+       ```sh
+       make -f ${REPO_HOME}/src/toolchain/Makefile build
+       ```
 
-  - `pk` (the `spike` proxy kernel):
+  1.  lower-level, less automated:
 
-    ```sh
-    ${REPO_HOME}/tools/pk-apply.sh
-    ${REPO_HOME}/tools/pk-conf.sh
-    ${REPO_HOME}/tools/pk-build.sh
-    ``` 
+     - clone:
+  
+       ```sh
+       ${REPO_HOME}/src/toolchain/clone.sh
+       ```
+  
+     - build:
 
-  - `spike`:
+       - `binutils`:
+     
+         ```sh
+         ${REPO_HOME}/src/toolchain/binutils-apply.sh
+         ${REPO_HOME}/src/toolchain/binutils-conf.sh
+         ${REPO_HOME}/src/toolchain/binutils-build.sh
+         ```
+     
+       - `gcc`:
+     
+         ```sh
+         ${REPO_HOME}/src/toolchain/gcc-apply.sh
+         ${REPO_HOME}/src/toolchain/gcc-conf.sh
+         ${REPO_HOME}/src/toolchain/gcc-build.sh
+         ```
+     
+       - `newlib`:
+     
+         ```sh
+         ${REPO_HOME}/src/toolchain/newlib-apply.sh
+         ${REPO_HOME}/src/toolchain/newlib-conf.sh
+         ${REPO_HOME}/src/toolchain/newlib-build.sh
+         ```
+     
+       - `pk` (the `spike` proxy kernel):
+     
+         ```sh
+         ${REPO_HOME}/src/toolchain/pk-apply.sh
+         ${REPO_HOME}/src/toolchain/pk-conf.sh
+         ${REPO_HOME}/src/toolchain/pk-build.sh
+         ``` 
+     
+       - `spike`:
+     
+         ```sh
+         ${REPO_HOME}/src/toolchain/spike-apply.sh
+         ${REPO_HOME}/src/toolchain/spike-conf.sh
+         ${REPO_HOME}/src/toolchain/spike-build.sh
+         ``` 
 
-    ```sh
-    ${REPO_HOME}/tools/spike-apply.sh
-    ${REPO_HOME}/tools/spike-conf.sh
-    ${REPO_HOME}/tools/spike-build.sh
-    ``` 
-   - This will build `binutils`, `gcc`, `newlib`, `pk` and `spike`,
-     and place the compiled results in `${REPO_HOME}/build/toolchain/install`.
+- To implement a change to the XCrypto tool-chain, the patch set must
+  be updated.  Doing so follows a fairly strict process: if the change
+  is to a component denoted by `${COMPONENT}`,
 
-   - You can go and make some tea / coffee for this bit, it will take a while.
+  - perform a fresh clone of the component repository,
+  - apply the existing patch to the cloned component repository,
+  - implement the change in the cloned component repository,
+  - stage the change via `git add`, but do *not* commit it, in the
+    cloned component repository,
+  - execute 
+    `${REPO_HOME}/src/toolchain/${COMPONENT}-update.sh`
+    to produce an updated patch,
+  - optionally commit and push the updated patch into the XCrypto
+    repository.
 
-   - The architecture the compiler will target is specified
-     in `${REPO_HOME}/tools/share.sh` as
-     `TARGET_ARCH, `ARCH_STRING` and `ABI_STRING`.
+## Using a containerised tool-chain
 
-- To re-build a repository from scratch, first run the relevant
-  `${REPO_HOME}/tools/conf-*.sh` script before running the corresponding
-  `build` script.
+- `${REPO_HOME}/src/docker`
+  contains material related to a
+  [Docker](https://www.docker.com/)-based,
+  XCrypto
+  [container](https://cloud.docker.com/u/scarv/repository/docker/scarv/xcrypto):
+  it supports containerised use of `make`, by providing an environment
+  in which the tool-chain
+  (e.g., XCrypto-enabled `riscv32-unknown-elf-gcc` and `spike`)
+  has been pre-built and installed.
 
+- An example of this approach is supplied in
+  `${REPO_HOME}/src/helloworld`
+  which relates to a simple
+  ["hello world"](https://en.wikipedia.org/wiki/"Hello,_World!"_program)
+  program; the associated build system is in
+  `${REPO_HOME}/src/helloworld/Makefile`.
 
-## Development flow
+- The idea is that for any target `X` in the `Makefile`, one could also 
+  use `X-docker`.  For example, executing
 
-This section describes the development flow for the `xcrypto`
-toolchain and simulator patches.
+  ```sh
+  make all-docker
+  ```
 
-- Assuming a fresh checkout of the `xcrypto` repository,
-  run the [Getting Started](#Getting-Started) steps described above so that
-  you have a working baseline toolchain installation.
+  will
 
-  - Running these steps will apply the patches to `binutils`, `gcc` and
-    `spike` from the corresponding `tools/patch-*.patch` file.
+  - mount the current working directory, i.e.,
+    `${REPO_HOME}/src/helloworld`
+    as
+    `/mnt/scarv/xcrypto`
+    within the container,
+    then
+  - execute `make all` in
+    `/mnt/scarv/xcrypto`
+    within the container,
+    as a user whose UID and GID match `${USER}`,
 
-- There are three classes of tool script used to manage the patches:
+  and, as such, do the same as executing
 
-  - The `tools/*-apply.sh` scripts are used to take the patches
-    contained in the XCrypto repository and apply them to the cloned
-    upstream repositories.
+  ```sh
+  make all
+  ```
 
-  - The `tools/*-revert.sh` scripts are used to put the cloned
-    upstream repositories back to their known initial state.
-
-  - The `tools/*-update.sh` scripts take the *staged* modifications
-    to the relevant repository and updates the XCrypto diff.
-
-- To modify a patch:
-
-  - When the upstream repositores are first cloned, all relevant patches
-    are automatically applied.
-
-  - If a change is made to a cloned repository, you must run `git add` to
-    make sure the changes are *staged* for commit.
-    *Do Not* commit your changes to the cloned repository.
-
-  - Then, run the appropriate `tools/*-update.sh` script and
-    commit the change to the patch to the XCrypto repository.
-
+  except using the containerised tool-chain.
