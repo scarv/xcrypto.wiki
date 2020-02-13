@@ -39,6 +39,11 @@ extension proposal.
   submodule.
   Specifically,
 
+  - the tool-chain was maintained as a fork of the official RISC-V 
+    repositories, e.g., with 
+    `scarv/riscv-tools`
+    forked from
+    `riscv/riscv-tools`,
   - `scarv/xcrypto-spec`
     captured
     the XCrypto specification,
@@ -59,15 +64,21 @@ extension proposal.
   [monorepo](https://en.wikipedia.org/wiki/Monorepo).
   Specifically,
 
+  - the tool-chain moved to a patched-based approach   
+    (in line with, e.g., XBitmanip at `cliffordwolf/xbitmanip`)
+    meaning, e.g.,
+    `scarv/riscv-tools`
+    was
+    archived,
   - `scarv/xcrypto-spec`
     and
     `scarv/xcrypto-rtl`
     were merged back into the container repository then
-    deleted,
+    archived,
     and
   - `scarv/xcrypto-ref`
     was 
-    deleted:
+    archived:
     the reference integration was replaced with 
     `scarv/scarv-cpu`
     and
