@@ -1,3 +1,7 @@
+<!--- -------------------------------------------------------------------- --->
+
+## Project    history
+
 XCrypto is a *non-standard* RISC-V extension.  Over time, it has
 evolved along various branches
 (each identified by an associated major version):
@@ -20,21 +24,54 @@ The long-term goal is to develop the `1.x.y` branch, ultimately
 using it as a basis for a *standard* (i.e., "official") RISC-V 
 extension proposal.
 
+<!--- -------------------------------------------------------------------- --->
 
+## Repository history
 
 - *Originally* this was a 
   [monorepo](https://en.wikipedia.org/wiki/Monorepo)
   that housed *all* resources in one place.
 
-- For the `v0.15.0` release, it was re-rorganised as a container where each
-  resource was housed in dedicated submodule.
+- For the 
+  `0.15.0` release, 
+  it was re-rorganised
+  to act as a container where each resource is housed in dedicated 
+  submodule.
+  Specifically,
 
-- For the `v1.0.0` release, it was re-organised again.
+  - `scarv/xcrypto-spec`
+    captured
+    the XCrypto specification,
+  - `scarv/xcrypto-rtl`
+    captured
+    a library of re-usable hardware components (e.g., for arithmetic
+    operations), which could be used in an implementation of XCrypto,
+  - `scarv/xcrypto-ref`
+    captured
+    a formally verified, area-optimised reference implementation of 
+    XCrypto that (e.g., acting as a co-processor) can be coupled to 
+    existing RISC-V cores.
 
-  - Some submodules (`xcrypto-rtl`, `xcrypto-spec`) were merged back into
-    the top level repository.
+- For the 
+  `1.0.0`  release, 
+  it was re-organised
+  *back* into a
+  [monorepo](https://en.wikipedia.org/wiki/Monorepo).
+  Specifically,
 
-  - The `xcrypto-ref` submodule was dropped, as it was an implementation
-    of the old `v0.15.0` version.
-    This was replaced with references to the new `scarv-cpu` and
-    `scarv-soc` repositories, which implement the new `v1.0.0` branch.
+  - `scarv/xcrypto-spec`
+    and
+    `scarv/xcrypto-rtl`
+    were merged back into the container repository then
+    deleted,
+    and
+  - `scarv/xcrypto-ref`
+    was 
+    deleted:
+    the reference integration was replaced with 
+    `scarv/scarv-cpu`
+    and
+    `scarv/scarv-soc`,
+    a dedicated RISC-V core with support for XCrypto.
+
+<!--- -------------------------------------------------------------------- --->

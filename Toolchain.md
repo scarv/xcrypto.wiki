@@ -1,3 +1,5 @@
+<!--- -------------------------------------------------------------------- --->
+
 The XCrypto tool-chain is captured as patch set against the official 
 RISC-V repositories, namely for
 
@@ -15,6 +17,8 @@ There are two approaches:
 - use a containerised tool-chain,
   which removes that requirement, allowing quicker experimentation 
   with XCrypto without the associated barrier to entry.
+
+<!--- -------------------------------------------------------------------- --->
 
 ## Using a native        tool-chain
 
@@ -147,6 +151,8 @@ There are two approaches:
   - optionally commit and push the updated patch into the XCrypto
     repository.
 
+<!--- -------------------------------------------------------------------- --->
+
 ## Using a containerised tool-chain
 
 - `${REPO_HOME}/src/docker`
@@ -193,3 +199,5 @@ There are two approaches:
   ```
 
   except using the containerised tool-chain.
+
+<!--- -------------------------------------------------------------------- --->
