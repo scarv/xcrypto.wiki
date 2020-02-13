@@ -1,6 +1,6 @@
 <!--- -------------------------------------------------------------------- --->
 
-The XCrypto tool-chain is captured as patch set against the official 
+The XCrypto tool-chain is captured as a patch set against the official 
 RISC-V repositories, namely for
 
 - [`binutils`](https://github.com/riscv/riscv-binutils-gdb)
@@ -15,7 +15,7 @@ There are two approaches:
   which requires you to build and install the tool-chain yourself,
   or
 - use a containerised tool-chain,
-  which removes that requirement, allowing quicker experimentation 
+  removing that requirement and allowing quick(er) experimentation 
   with XCrypto without the associated barrier to entry.
 
 <!--- -------------------------------------------------------------------- --->
