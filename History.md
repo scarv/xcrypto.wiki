@@ -13,7 +13,7 @@ evolved along various branches
   base ISA(s), and so, in concept, aligned with implementation as a 
   separate co-processor.
 
-- The (current)
+- The (active)
   `1.x.y` branch
   represents a refinement of `0.x.y`.
   It can be characterised as taking the functionality from `0.x.y`, 
