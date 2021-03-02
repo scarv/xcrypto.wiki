@@ -148,8 +148,7 @@ There are two approaches:
   - execute 
     `${REPO_HOME}/src/toolchain/${COMPONENT}-update.sh`
     to produce an updated patch,
-  - optionally commit and push the updated patch into the XCrypto
-    repository.
+  - optionally commit and push the updated patch.
 
 <!--- -------------------------------------------------------------------- --->
 
